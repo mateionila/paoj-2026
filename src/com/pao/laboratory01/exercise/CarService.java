@@ -64,23 +64,33 @@ public class CarService {
 
     /**
      * TODO — Exercițiu bonus
-     *
+     * <p>
      * Adaugă un review la mașina cu numele dat.
-     *
+     * <p>
      * Pași:
      * 1. Parcurge array-ul cars cu un for.
      * 2. Compară numele fiecărei mașini cu carName folosind .equals()
-     *    (ex: cars[i].getName().equals(carName))
+     * (ex: cars[i].getName().equals(carName))
      * 3. Dacă o găsești:
-     *    a. Ia array-ul curent de reviews: cars[i].getReviews()
-     *    b. Creează un array nou cu length + 1 (același pattern ca la addCar)
-     *    c. Copiază review-urile vechi + adaugă review-ul nou
-     *    d. Setează noul array: cars[i].setReviews(newReviews)
-     *    e. Afișează un mesaj de confirmare și return
+     * a. Ia array-ul curent de reviews: cars[i].getReviews()
+     * b. Creează un array nou cu length + 1 (același pattern ca la addCar)
+     * c. Copiază review-urile vechi + adaugă review-ul nou
+     * d. Setează noul array: cars[i].setReviews(newReviews)
+     * e. Afișează un mesaj de confirmare și return
      * 4. Dacă nu o găsești (for-ul se termină), afișează "Mașina nu a fost găsită."
      */
     public void addReview(String carName, String review) {
         // TODO: implementează aici
-    }
-}
+        for (int i = 0; i < cars.length; i++){
+            if(cars[i].getName().equals(carName))
+            {
+                String[] oldReview = cars[i].getReviews();
+                String[] newReview = new String[oldReview.length + 1];
+                System.arraycopy(oldReview, 0,newReview,0,oldReview.length+1);
+                newReview[oldReview.length-1] = review;
+                cars[i].setReviews(newReview);
+                System.out.println("Review adaugat  "+ review );
+            }
+        }
+}}
 

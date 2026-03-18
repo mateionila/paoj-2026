@@ -46,6 +46,9 @@ public class Main {
                     // 1. Citește numele mașinii de la tastatură (scanner.next())
                     // 2. Citește textul review-ului (scanner.next())
                     // 3. Apelează carService.addReview(carName, review)
+                    String carName  = scanner.next();
+                    String text = scanner.next();
+                    carService.addReview(carName, text);
                     System.out.println("TODO — implementează adăugare review");
                     break;
                 case 0:
