@@ -1,5 +1,7 @@
 package com.pao.laboratory05.angajati;
 
+import java.util.Scanner;
+
 /**
  * Exercise 3 — Angajați
  *
@@ -11,6 +13,47 @@ package com.pao.laboratory05.angajati;
  */
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Cerințele se află în Readme.md — secțiunea Exercise 3.");
+        Scanner scanner = new Scanner(System.in);
+        AngajatService service = AngajatService.getInstance();
+
+        while (true) {
+            System.out.println("\nGestionare Angajati");
+            System.out.println("1. Adauga angajat");
+            System.out.println("2. Listare dupa salariu");
+            System.out.println("3. Cauta dupa departament");
+            System.out.println("0. Iesire");
+            System.out.print("Optiune: ");
+
+            String optiune = scanner.nextLine();
+
+            if ("1".equals(optiune)) {
+                System.out.print("Nume: ");
+                String nume = scanner.nextLine();
+                System.out.print("Departament (nume): ");
+                String numeDepartament = scanner.nextLine();
+                System.out.print("Departament (locatie): ");
+                String locatieDepartament = scanner.nextLine();
+                System.out.print("Salariu: ");
+                double salariu = Double.parseDouble(scanner.nextLine());
+
+                Departament departament = new Departament(numeDepartament, locatieDepartament);
+                Angajat angajat = new Angajat(nume, departament, salariu);
+                service.addAngajat(angajat);
+            } else if ("2".equals(optiune)) {
+                System.out.println("Angajati dupa salariu");
+                service.listBySalary();
+            } else if ("3".equals(optiune)) {
+                System.out.print("Departament: ");
+                String departament = scanner.nextLine();
+                service.findByDepartament(departament);
+            } else if ("0".equals(optiune)) {
+                System.out.println("La revedere!");
+                break;
+            } else {
+                System.out.println("Optiune invalida.");
+            }
+        }
+
+        scanner.close();
     }
 }
