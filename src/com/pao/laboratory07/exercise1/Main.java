@@ -18,31 +18,30 @@ public class Main {
         while (true) {
             OrderCommand orderCommand = OrderCommand.valueOf(scanner.next());
             switch (orderCommand) {
-                case next -> {
+                case next:
                     try {
                         order.nextState();
                     } catch (OrderIsAlreadyFinalException e) {
                         System.out.println("Order is already in a final state.");
                     }
-                }
-                case cancel -> {
+                    break;
+                case cancel:
                     try {
                         order.cancel();
                     } catch (CannotCancelFinalOrderException e) {
                         System.out.println("Cannot cancel a final state order.");
                     }
-                }
-                case undo -> {
+                    break;
+                case undo:
                     try {
                         order.undoState();
                     } catch (CannotRevertInitialOrderStateException e) {
                         System.out.println("Cannot undo the initial order state.");
                     }
-                }
-                case QUIT -> {
+                    break;
+                case QUIT:
                     System.out.println("User quit the program.");
                     return;
-                }
             }
         }
     }

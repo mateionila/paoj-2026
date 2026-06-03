@@ -17,9 +17,12 @@ import com.pao.proiect.fooddelivery.model.enums.StatusComanda;
 import com.pao.proiect.fooddelivery.model.enums.TipBucatarie;
 import com.pao.proiect.fooddelivery.service.ClientService;
 import com.pao.proiect.fooddelivery.service.ComandaService;
+import com.pao.proiect.fooddelivery.service.FoodDeliveryJdbcService;
 import com.pao.proiect.fooddelivery.service.LivratorService;
 import com.pao.proiect.fooddelivery.service.RestaurantService;
 
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,12 +32,19 @@ public class Main {
     private static final ClientService clientService = ClientService.getInstance();
     private static final LivratorService livratorService = LivratorService.getInstance();
     private static final ComandaService comandaService = ComandaService.getInstance();
+    private static final FoodDeliveryJdbcService jdbcService = FoodDeliveryJdbcService.getInstance();
 
     public static void main(String[] args) {
         try {
             ruleazaDemo();
         } catch (RestaurantNotFoundException | ClientNotFoundException | ComandaInvalidaException | LivratorIndisponibilException e) {
             afiseazaEroare(e.getMessage());
+        }
+
+        try {
+            ruleazaDemoJdbc();
+        } catch (SQLException | IOException | ComandaInvalidaException e) {
+            afiseazaEroare("Demo JDBC nu a rulat: " + e.getMessage());
         }
     }
 
@@ -120,6 +130,44 @@ public class Main {
         } catch (ComandaInvalidaException e) {
             afiseazaEroare(e.getMessage());
         }
+    }
+
+    private static void ruleazaDemoJdbc() throws SQLException, IOException, ComandaInvalidaException {
+        sectiune("Etapa II - JDBC");
+
+        jdbcService.initializeazaSchema();
+
+        Restaurant restaurant = new Restaurant(10, "Sushi Point", TipBucatarie.ASIATICA,
+                new Adresa("Bucuresti", "Strada Japoniei", "3"), 4.6);
+        Client client = new Client(10, "Radu Dumitru", "0755000111",
+                new Adresa("Bucuresti", "Strada Berzei", "14"), "radu.dumitru@mail.com");
+        Livrator livrator = new Livrator(10, "Dan Pavel", "0766000111",
+                new Adresa("Bucuresti", "Strada Lalelelor", "6"), 4200, 4.7);
+        ProdusMancare sushi = new ProdusMancare(1001, "Sushi mix", 55.00, 500, false);
+        ProdusBautura ceai = new ProdusBautura(1002, "Ceai verde", 12.00, 350, false);
+
+        jdbcService.salveazaRestaurant(restaurant);
+        jdbcService.salveazaClient(client);
+        jdbcService.salveazaLivrator(livrator);
+        jdbcService.salveazaProdus(restaurant.getId(), sushi);
+        jdbcService.salveazaProdus(restaurant.getId(), ceai);
+
+        Map<Integer, Integer> produse = new LinkedHashMap<Integer, Integer>();
+        produse.put(sushi.getId(), 1);
+        produse.put(ceai.getId(), 2);
+        Comanda comanda = jdbcService.plaseazaComanda(client, restaurant, produse, MetodaPlata.CARD, livrator);
+
+        System.out.println("Comanda JDBC: " + comanda);
+        afiseazaLista(jdbcService.listeazaRestaurante());
+        afiseazaLista(jdbcService.listeazaClienti());
+        afiseazaLista(jdbcService.listeazaLivratori());
+
+        sectiune("Rapoarte JOIN");
+        afiseazaLista(jdbcService.raporteazaComenziCuClientSiRestaurant());
+        afiseazaLista(jdbcService.raporteazaProdusePeRestaurante());
+        afiseazaLista(jdbcService.raporteazaTotalComenziClienti());
+
+        jdbcService.inchideConexiunea();
     }
 
     private static void sectiune(String titlu) {
