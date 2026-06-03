@@ -25,6 +25,7 @@ Materiale și resurse pentru cursul **Programare Avansată pe Obiecte în Java**
 | [laboratory10](src/com/pao/laboratory10/Readme.md) | Predicate, compoziție de reguli, Lambda avansat, Comparator complex, Stream API aplicat |
 | [laboratory11](src/com/pao/laboratory11/Readme.md) | Collector custom, snapshot imutabil, motor de reguli antifraudă (exerciții) |
 | [laboratory12](src/com/pao/laboratory12/Readme.md) | JDBC, repository generic, tranzacții și audit CSV |
+| [laboratory13](src/com/pao/laboratory13/Readme.md) | Motor de protocol text și demo socket multi-client |
 
 - `laboratory07` a introdus construcțiile mai noi din limbaj: `sealed` classes și un studiu mai aprofundat al `enum`-urilor.
 - `laboratory08` acoperă interfețele marker (`Cloneable`, `Serializable`), clonarea superficială vs. profundă și introducerea în fluxuri de I/O (`FileReader`, `BufferedReader`, `BufferedWriter`).
@@ -32,6 +33,7 @@ Materiale și resurse pentru cursul **Programare Avansată pe Obiecte în Java**
 - `laboratory10` abordează expresii lambda avansate, `Predicate` și compoziția de reguli (exerciții cu motor de reguli), plus utilizarea avansată a `Stream` API-ului și `Comparator`-ilor compuși.
 - `laboratory11` se concentrează pe colecții avansate și agregare: implementarea unui `Collector` custom, snapshot-uri imutabile și integrarea unui mic motor de reguli antifraudă (exerciții 1–3).
 - `laboratory12` introduce persistența cu JDBC: repository generic, CRUD, tranzacții explicite și audit CSV.
+- `laboratory13` implementează un motor de protocol text și un demo simplu cu socket-uri multi-client.
 
 Începând cu **laboratory04**, soluțiile se trimit pe GitHub la un fork personal al acestui repo.
 **Data limită:** vineri, ora 23:59, în fiecare săptămână. Mai multe detalii doua sectiuni mai jos (TODO adauga link)
